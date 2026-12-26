@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CT Jiu-Jitsu Rifaina - JV Team</title>
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: #15151d;
+      --card-2: #1d1d28;
+      --border: #2a2a38;
+      --text: #f4f4f8;
+      --muted: #9e9eb3;
+      --accent: #9333ea;
+      --accent-2: #7e22ce;
+      --green: #16a34a;
+      --red: #dc2626;
+      --yellow: #eab308;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; }
+    .hidden { display: none !important; }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .card-2 { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    h1, h2, h3 { font-weight: 700; }
+    h2 { font-size: 1.05rem; margin-bottom: 8px; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .small { font-size: 0.78rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      padding: 9px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-secondary { background: #262636; color: var(--text); border: 1px solid var(--border); }
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-block { width: 100%; }
+    input, select, textarea {
+      width: 100%; background: #0f0f16; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 0.9rem; margin-top: 4px; margin-bottom: 10px;
+    }
+    label { font-size: 0.8rem; color: var(--muted); display: block; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row-wrap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .space-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(11,11,15,0.92);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 10px 14px;
+    }
+    .logo-badge {
+      width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #9333ea, #4c1d95);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: #12121a; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 4px;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); font-size: 0.72rem;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 10px;
+    }
+    .nav-btn.active { color: #c084fc; font-weight: 700; }
+
+    /* Banner */
+    .news-banner {
+      background: linear-gradient(135deg, #2e1065, #1e1b4b);
+      border: 1px solid #581c87; border-radius: 12px; padding: 12px; margin-bottom: 12px;
+      font-size: 0.88rem; min-height: 52px; display: flex; align-items: center;
+    }
+
+    /* Badges & Belts */
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+      background: #27273a; color: #e4e4f0;
+    }
+    .badge-purple { background: #581c87; color: #f3e8ff; }
+    .badge-green { background: #14532d; color: #dcfce7; }
+    .badge-red { background: #7f1d1d; color: #fee2e2; }
+    .badge-yellow { background: #713f12; color: #fef9c3; }
+
+    .belt-bar {
+      position: relative; width: 100%; max-width: 240px; height: 18px; border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.2); overflow: hidden; display: flex; align-items: center;
+      margin: 6px 0;
+    }
+    .belt-tip {
+      position: absolute; right: 0; top: 0; bottom: 0; width: 52px; background: #111;
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding-right: 5px;
+    }
+    .belt-tip.black { background: #b91c1c; }
+    .stripe { width: 4px; height: 14px; background: #fff; border-radius: 1px; }
+    .belt-center-stripe { position: absolute; left: 0; right: 52px; height: 5px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.75);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; padding: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 200;
+      background: #16a34a; color: #fff; padding: 10px 16px; border-radius: 12px;
+      font-size: 0.86rem; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      max-width: 92vw; text-align: center;
+    }
+    .toast.error { background: #dc2626; }
+    .clickable { cursor: pointer; transition: border-color 0.15s; }
+    .clickable:hover { border-color: #9333ea; }
+    .progress-track { width: 100%; height: 8px; background: #262636; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #9333ea, #22c55e); }
+    .tab-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pill {
+      background: #232332; border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .switch-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; cursor: pointer; }
+    .switch-row input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="container" style="max-width:440px; padding-top:28px;">
+    <div style="text-align:center; margin-bottom:18px;">
+      <div class="logo-badge" style="width:60px; height:60px; font-size:1.35rem; margin:0 auto 10px;">JV</div>
+      <h1 style="font-size:1.35rem;">CT Jiu-Jitsu Rifaina</h1>
+      <p class="muted">JV Team • Gestão de Alunos &amp; Tatame</p>
+    </div>
+
+    <div id="login-news" class="news-banner">Carregando avisos...</div>
+
+    <div class="card">
+      <h2>Entrar</h2>
+      <label>Usuário</label>
+      <input type="text" id="login-user" placeholder="Seu usuário" autocomplete="username" />
+      <label>Senha</label>
+      <input type="password" id="login-pass" placeholder="Sua senha" autocomplete="current-password" />
+      <button class="btn btn-block" onclick="handleLogin()">Entrar</button>
+      <button class="btn btn-secondary btn-block" style="margin-top:8px;" onclick="openRegisterModal()">Primeiro acesso? Criar conta de aluno</button>
+    </div>
+  </div>
+
+  <!-- APP VIEW -->
+  <div id="app-view" class="hidden">
+    <div class="topbar">
+      <div class="space-between" style="max-width:720px; margin:0 auto;">
+        <div class="row">
+          <div class="logo-badge">JV</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem;">CT Jiu-Jitsu Rifaina</div>
+            <div id="user-subtitle" class="muted small"></div>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="handleLogout()">Sair</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- MURAL -->
+      <section id="tab-mural">
+        <div id="student-self-btn-wrap" class="hidden" style="margin-bottom:12px;">
+          <button class="btn btn-block" onclick="openStudentProfileModal()">✏️ Meus Dados / Editar Perfil</button>
+        </div>
+
+        <div class="card">
+          <h2>🎂 Aniversariantes do Mês</h2>
+          <div id="birthdays-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>📅 Horários das Turmas</h2>
+          <p class="muted small" style="margin-bottom:8px;">Toque em uma turma para ver os alunos.</p>
+          <div id="mural-turmas-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="space-between" style="margin-bottom:8px;">
+            <h2 style="margin:0;">📢 Avisos do CT</h2>
+            <button id="btn-add-notice" class="btn btn-sm hidden" onclick="openNoticeModal()">+ Aviso</button>
+          </div>
+          <div id="notices-list"></div>
+        </div>
+      </section>
+
+      <!-- CHAMADA -->
+      <section id="tab-chamada" class="hidden">
+        <div class="card">
+          <h2>Chamada do Treino</h2>
+          <label>Data</label>
+          <input type="date" id="att-date" onchange="renderChamada()" />
+          <div id="staff-att-controls">
+            <label>Turma</label>
+            <select id="att-turma" onchange="renderChamada()"></select>
+            <label>Buscar aluno</label>
+            <input type="text" id="att-search" placeholder="Nome do aluno..." oninput="renderChamada()" />
+            <div class="row-wrap">
+              <button class="btn btn-green btn-sm" onclick="markAllPresent(true)">Marcar todos Presente</button>
+              <button class="btn btn-secondary btn-sm" onclick="markAllPresent(false)">Desmarcar todos</button>
+              <button class="btn btn-green btn-sm" onclick="shareAttendanceWhatsApp()">WhatsApp</button>
+              <button class="btn btn-sm" onclick="window.print()">Imprimir</button>
+            </div>
+          </div>
+        </div>
+        <div id="chamada-list"></div>
+      </section>
+
+      <!-- GRADUAÇÃO -->
+      <section id="tab-graduacao" class="hidden">
+        <div id="staff-grad-config" class="card hidden">
+          <h2>Metas de Graduação</h2>
+          <div class="grid-2">
+            <div>
+              <label>Meta p/ ganhar grau (aulas)</label>
+              <input type="number" id="cfg-stripe-goal" min="1" onchange="saveGradGoals()" />
+            </div>
+            <div>
+              <label>Meta p/ graduação / faixa (aulas)</label>
+              <input type="number" id="cfg-belt-goal" min="1" onchange="saveGradGoals()" />
+            </div>
+          </div>
+          <button class="btn btn-block" onclick="openGradListModal()">📋 Lista de Graduação (Aptos)</button>
+        </div>
+        <div id="graduacao-list"></div>
+      </section>
+
+      <!-- EVENTOS -->
+      <section id="tab-eventos" class="hidden">
+        <div class="space-between" style="margin-bottom:10px;">
+          <h2 style="margin:0;">🏆 Campeonatos &amp; Eventos</h2>
+          <button id="btn-add-event" class="btn btn-sm hidden" onclick="openEventModal()">+ Evento</button>
+        </div>
+        <div id="events-list"></div>
+      </section>
+
+      <!-- PROFESSOR -->
+      <section id="tab-professor" class="hidden">
+        <div class="tab-pills">
+          <button class="pill active" onclick="setProfSub('alunos', this)">Alunos</button>
+          <button class="pill" onclick="setProfSub('equipe', this)">Equipe</button>
+          <button class="pill" onclick="setProfSub('turmas', this)">Turmas</button>
+          <button class="pill" onclick="setProfSub('config', this)">Config / Backup</button>
+        </div>
+
+        <div id="prof-alunos">
+          <div class="space-between" style="margin-bottom:8px;">
+            <span id="alunos-count" class="muted"></span>
+            <button class="btn btn-sm" onclick="openStudentModal()">+ Aluno</button>
+          </div>
+          <input type="text" id="prof-student-search" placeholder="Buscar aluno..." oninput="renderProfAlunos()" />
+          <div id="prof-alunos-list"></div>
+        </div>
+
+        <div id="prof-equipe" class="hidden">
+          <div class="space-between" style="margin-bottom:8px;">
+            <span class="muted">Mestres e Instrutores</span>
+            <button id="btn-add-staff" class="btn btn-sm hidden" onclick="openStaffModal()">+ Equipe</button>
+          </div>
+          <div id="prof-equipe-list"></div>
+        </div>
+
+        <div id="prof-turmas" class="hidden">
+          <div id="prof-turmas-list"></div>
+        </div>
+
+        <div id="prof-config" class="hidden">
+          <div class="card-2" style="margin-bottom:12px;">
+            <span id="last-backup-label" class="badge badge-yellow">Último backup: nunca</span>
+          </div>
+
+          <div class="card">
+            <h2>📍 Geolocalização (Cerca Virtual)</h2>
+            <p class="muted small">Exija que o aluno esteja no CT para apertar Presente. O botão <b>Justificar falta</b> continua livre.</p>
+            <label class="switch-row">
+              <input type="checkbox" id="cfg-geo-enabled" onchange="saveGeoConfig()" />
+              <span>Ativar trava GPS</span>
+            </label>
+            <label>Latitude do CT</label>
+            <input type="text" id="cfg-geo-lat" placeholder="-20.08..." onchange="saveGeoConfig()" />
+            <label>Longitude do CT</label>
+            <input type="text" id="cfg-geo-lng" placeholder="-47.42..." onchange="saveGeoConfig()" />
+            <label>Raio de tolerância (metros)</label>
+            <input type="number" id="cfg-geo-radius" min="20" max="1000" value="100" onchange="saveGeoConfig()" />
+            <button class="btn btn-block" onclick="fillCurrentLocation()">📍 Usar minha localização atual</button>
+            <div id="geo-status" class="small" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="card">
+            <h2>💾 Backup dos Dados (.JSON)</h2>
+            <p class="muted small" style="margin-bottom:10px;">Escolha a pasta e o nome do arquivo ao exportar (ou use o download automático se o navegador não suportar o seletor).</p>
+            <div class="row-wrap">
+              <button class="btn" onclick="exportBackup()">Exportar Backup</button>
+              <label class="btn btn-secondary" style="margin:0; cursor:pointer;">
+                Importar Backup
+                <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="mural" onclick="switchTab('mural')"><span>🏠</span><span>Mural</span></button>
+      <button class="nav-btn" data-tab="chamada" onclick="switchTab('chamada')"><span>✅</span><span>Chamada</span></button>
+      <button class="nav-btn" data-tab="graduacao" onclick="switchTab('graduacao')"><span>🥋</span><span>Graduação</span></button>
+      <button class="nav-btn" data-tab="eventos" onclick="switchTab('eventos')"><span>🏆</span><span>Eventos</span></button>
+      <button id="nav-prof-btn" class="nav-btn hidden" data-tab="professor" onclick="switchTab('professor')"><span>⚙️</span><span>Professor</span></button>
+    </nav>
+  </div>
+
+  <!-- MODALS -->
+  <div id="register-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="space-between" style="margin-bottom:10px;">
+        <h2>Cadastro de Aluno</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('register-modal')">X</button>
+      </div>
+      <label>Nome completo</label><input id="reg-name" />
+      <label>Usuário (login)</label><input id="reg-user" />
+      <label>Senha</label><input id="reg-pass" type="password" />
+      <div class="grid-2">
+        <div><label>Data de nascimento (DD/MM/AAAA)</label><input id="reg-nasc" placeholder="26/12/2000" oninput="updateWeightPreview('reg')" /></div>
+        <div><label>Sexo</label><select id="reg-sexo" onchange="updateWeightPreview('reg')"><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Peso (kg)</label><input id="reg-peso" type="number" step="0.1" oninput="updateWeightPreview('reg')" /></div>
+        <div><label>Turma</label><select id="reg-turma"></select></div>
+      </div>
+      <div id="reg-weight-preview" class="card-2 small muted hidden"></div>
+      <div class="grid-2">
+        <div><label>Tam. Kimono</label><input id="reg-kimono-tam" placeholder="Ex: A2, M2" /></div>
+        <div><label>Cor Kimono</label><select id="reg-kimono-cor"><option>Branco</option><option>Azul</option><option>Preto</option></select></div>
+      </div>
+      <label>Tam. Faixa</label><input id="reg-faixa-tam" placeholder="Ex: A2, M3" />
+      <button class="btn btn-block" onclick="submitRegister()">Criar Conta</button>
+    </div>
+  </div>
+
+  <div id="student-profile-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="space-between" style="margin-bottom:10px;">
+        <h2>Meus Dados</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('student-profile-modal')">X</button>
+      </div>
+      <label>Nome</label><input id="sp-name" />
+      <label>Nova senha (deixe vazio p/ manter)</label><input id="sp-pass" type="password" />
+      <div class="grid-2">
+        <div><label>Data de nascimento (DD/MM/AAAA)</label><input id="sp-nasc" oninput="updateWeightPreview('sp')" /></div>
+        <div><label>Sexo</label><select id="sp-sexo" onchange="updateWeightPreview('sp')"><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Peso (kg)</label><input id="sp-peso" type="number" step="0.1" oninput="updateWeightPreview('sp')" /></div>
+        <div><label>Tam. Faixa</label><input id="sp-faixa-tam" /></div>
+      </div>
+      <div id="sp-weight-preview" class="card-2 small muted hidden"></div>
+      <div class="grid-2">
+        <div><label>Tam. Kimono</label><input id="sp-kimono-tam" /></div>
+        <div><label>Cor Kimono</label><select id="sp-kimono-cor"><option>Branco</option><option>Azul</option><option>Preto</option></select></div>
+      </div>
+      <p class="muted small" style="margin-bottom:10px;">Faixa, graus e turma são alterados apenas pelos professores.</p>
+      <button class="btn btn-block" onclick="saveStudentProfile()">Salvar Alterações</button>
+    </div>
+  </div>
+
+  <div id="student-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="space-between" style="margin-bottom:10px;">
+        <h2 id="sm-title">Aluno</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('student-modal')">X</button>
+      </div>
+      <input type="hidden" id="sm-id" />
+      <label>Nome</label><input id="sm-name" />
+      <div class="grid-2">
+        <div><label>Usuário</label><input id="sm-user" /></div>
+        <div><label>Senha</label><input id="sm-pass" placeholder="Padrão: 123456" /></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Data de nascimento (DD/MM/AAAA)</label><input id="sm-nasc" oninput="updateWeightPreview('sm')" /></div>
+        <div><label>Sexo</label><select id="sm-sexo" onchange="updateWeightPreview('sm')"><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Peso (kg)</label><input id="sm-peso" type="number" step="0.1" oninput="updateWeightPreview('sm')" /></div>
+        <div><label>Turma</label><select id="sm-turma"></select></div>
+      </div>
+      <div id="sm-weight-preview" class="card-2 small muted hidden"></div>
+      <div class="grid-2">
+        <div><label>Faixa</label><select id="sm-belt"></select></div>
+        <div><label>Graus</label><input id="sm-stripes" type="number" min="0" max="6" /></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Tam. Kimono</label><input id="sm-kimono-tam" /></div>
+        <div><label>Cor Kimono</label><select id="sm-kimono-cor"><option>Branco</option><option>Azul</option><option>Preto</option></select></div>
+      </div>
+      <label>Tam. Faixa</label><input id="sm-faixa-tam" />
+      <button class="btn btn-block" onclick="saveStudent()">Salvar Aluno</button>
+    </div>
+  </div>
+
+  <div id="turma-students-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="space-between" style="margin-bottom:10px;">
+        <h2 id="tsm-title">Alunos da Turma</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('turma-students-modal')">X</button>
+      </div>
+      <div id="tsm-list"></div>
+    </div>
+  </div>
+
+  <div id="grad-list-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="space-between" style="margin-bottom:10px;">
+        <h2>Aptos para Graduação / Grau</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('grad-list-modal')">X</button>
+      </div>
+      <div id="grad-modal-content" style="margin-bottom:12px;"></div>
+      <button class="btn btn-green btn-block" onclick="copyGradList()">Copiar p/ WhatsApp</button>
+    </div>
+  </div>
+
+  <div id="event-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="space-between" style="margin-bottom:10px;">
+        <h2>Novo Campeonato / Evento</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('event-modal')">X</button>
+      </div>
+      <label>Título</label><input id="ev-title" />
+      <label>Data (DD/MM/AAAA)</label><input id="ev-date" placeholder="15/02/2027" />
+      <label>Local</label><input id="ev-local" />
+      <label>Federação</label><select id="ev-fed"><option>CBJJE</option><option>IBJJF/CBJJ</option><option>AJP</option><option>Interno</option></select>
+      <button class="btn btn-block" onclick="saveEvent()">Salvar Evento</button>
+    </div>
+  </div>
+
+  <div id="event-reg-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="space-between" style="margin-bottom:10px;">
+        <h2 id="erm-title">Gerenciar Inscritos</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('event-reg-modal')">X</button>
+      </div>
+      <input type="text" id="erm-search" placeholder="Buscar aluno ou professor..." oninput="renderEventRegList()" />
+      <div id="erm-list"></div>
+    </div>
+  </div>
+
+  <div id="notice-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="space-between" style="margin-bottom:10px;">
+        <h2>Novo Aviso</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('notice-modal')">X</button>
+      </div>
+      <label>Texto do aviso</label><textarea id="nt-text" rows="3"></textarea>
+      <button class="btn btn-block" onclick="saveNotice()">Publicar Aviso</button>
+    </div>
+  </div>
+
+  <div id="staff-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="space-between" style="margin-bottom:10px;">
+        <h2>Membro da Equipe</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('staff-modal')">X</button>
+      </div>
+      <input type="hidden" id="stf-id" />
+      <label>Nome</label><input id="stf-name" />
+      <div class="grid-2">
+        <div><label>Usuário</label><input id="stf-user" /></div>
+        <div><label>Senha</label><input id="stf-pass" /></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Cargo</label><select id="stf-role"><option value="instrutor">Instrutor</option><option value="admin">Master Admin</option></select></div>
+        <div><label>Nascimento (DD/MM/AAAA)</label><input id="stf-nasc" /></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Faixa</label><select id="stf-belt"></select></div>
+        <div><label>Graus</label><input id="stf-stripes" type="number" min="0" max="6" /></div>
+      </div>
+      <button class="btn btn-block" onclick="saveStaff()">Salvar</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ct_jiujitsu_rifaina_jv_oficial_v4';
+    const BELTS = [
+      'Branca', 'Cinza/Branca', 'Cinza', 'Cinza/Preta',
+      'Amarela/Branca', 'Amarela', 'Amarela/Preta',
+      'Laranja/Branca', 'Laranja', 'Laranja/Preta',
+      'Verde/Branca', 'Verde', 'Verde/Preta',
+      'Azul', 'Roxa', 'Marrom', 'Preta'
+    ];
+    const BELT_COLORS = {
+      'Branca': '#f4f4f5',
+      'Cinza/Branca': '#9ca3af', 'Cinza': '#9ca3af', 'Cinza/Preta': '#9ca3af',
+      'Amarela/Branca': '#eab308', 'Amarela': '#eab308', 'Amarela/Preta': '#eab308',
+      'Laranja/Branca': '#f97316', 'Laranja': '#f97316', 'Laranja/Preta': '#f97316',
+      'Verde/Branca': '#16a34a', 'Verde': '#16a34a', 'Verde/Preta': '#16a34a',
+      'Azul': '#2563eb', 'Roxa': '#7e22ce', 'Marrom': '#78350f', 'Preta': '#18181b'
+    };
+
+    const seedData = () => ({
+      config: {
+        classesPerStripe: 20,
+        classesPerBelt: 80,
+        geoEnabled: false,
+        geoLat: '',
+        geoLng: '',
+        geoRadius: 100,
+        lastBackup: null
+      },
+      turmas: [
+        { id: 't1', nome: 'Segunda/Quarta - 04 a 08 anos', horario: '17:00 às 18:00' },
+        { id: 't2', nome: 'Segunda/Quarta - Livre', horario: '18:00 às 19:30' },
+        { id: 't3', nome: 'Terça/Quinta - Livre (Manhã)', horario: '09:00 às 10:00' },
+        { id: 't4', nome: 'Terça/Quinta - até 15 anos', horario: '15:00 às 16:30' },
+        { id: 't5', nome: 'Terça/Quinta - Livre (Noite)', horario: '18:00 às 19:30' },
+        { id: 't6', nome: 'Sexta-feira - Somente Graduados', horario: '18:00' }
+      ],
+      staff: [
+        { id: 's1', name: 'Mestre José Vitor', user: 'josevitor', pass: '123456', role: 'admin', belt: 'Preta', stripes: 1, nascimento: '10/05/1988' },
+        { id: 's2', name: 'Prof. Pedro Ivo', user: 'pedro', pass: '#0#', role: 'admin', belt: 'Roxa', stripes: 1, nascimento: '04/12/1989' },
+        { id: 's3', name: 'Inst. João Pedro', user: 'joaopedro', pass: '123456', role: 'instrutor', belt: 'Marrom', stripes: 0, nascimento: '15/03/1995' },
+        { id: 's4', name: 'Inst. Bárbara Reis', user: 'barbarareis', pass: '123456', role: 'instrutor', belt: 'Roxa', stripes: 0, nascimento: '16/11/2009' }
+      ],
+      students: [
+        { id: 'a1', name: 'Enzo Gabriel', user: 'enzogabriel', pass: '123456', nascimento: '12/08/2018', sexo: 'M', peso: 24, turma: 't1', belt: 'Branca', stripes: 1, kimonoTamanho: 'M0', kimonoCor: 'Branco', faixaTamanho: 'M0', attendance: {}, attendanceNotes: {} },
+        { id: 'a2', name: 'Lucas Mendes', user: 'lucasmendes', pass: '123456', nascimento: '26/12/1998', sexo: 'M', peso: 81.5, turma: 't2', belt: 'Azul', stripes: 2, kimonoTamanho: 'A2', kimonoCor: 'Azul', faixaTamanho: 'A2', attendance: {}, attendanceNotes: {} },
+        { id: 'a3', name: 'Sofia Almeida', user: 'sofiaalmeida', pass: '123456', nascimento: '27/12/2014', sexo: 'F', peso: 44, turma: 't4', belt: 'Amarela/Preta', stripes: 1, kimonoTamanho: 'M3', kimonoCor: 'Branco', faixaTamanho: 'M3', attendance: {}, attendanceNotes: {} }
+      ],
+      notices: [
+        { id: 'n1', text: 'Bem-vindo ao sistema oficial do CT Jiu-Jitsu Rifaina - JV Team! Oss!' }
+      ],
+      events: [
+        { id: 'e1', title: 'Copa Regional CBJJE', date: '15/03/2027', local: 'Franca - SP', fed: 'CBJJE', inscritos: ['a2'] }
+      ]
+    });
+
+    let appState = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || seedData();
+    let currentUser = null;
+    let newsIndex = 0;
+    let newsTimer = null;
+    let activeEventRegId = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast' + (isError ? ' error' : '');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function isStaff() {
+      return currentUser && (currentUser.role === 'admin' || currentUser.role === 'instrutor');
+    }
+
+    function isAdmin() {
+      return currentUser && currentUser.role === 'admin';
+    }
+
+    function parseAge(nasc) {
+      if (!nasc || !nasc.includes('/')) return 20;
+      const [d, m, y] = nasc.split('/').map(Number);
+      if (!y) return 20;
+      const now = new Date();
+      let age = now.getFullYear() - y;
+      if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) age--;
+      return age;
+    }
+
+    function calcCategories(nasc, sexo, peso) {
+      const w = parseFloat(peso);
+      if (!w || w <= 0) return { ibjjf: '—', cbjje: '—', ajp: '—' };
+      const age = parseAge(nasc);
+      const isF = sexo === 'F';
+
+      let ibjjf = 'Pesadíssimo', cbjje = 'Pesadíssimo', ajp = '120 kg';
+      if (age < 16) {
+        const cuts = [22, 26, 30, 34, 38, 42, 46, 50, 56, 60.5, 65];
+        const names = ['Galo', 'Pluma', 'Pena', 'Leve', 'Médio', 'Meio-Pesado', 'Pesado', 'Super-Pesado', 'Pesadíssimo', 'Pesadíssimo', 'Pesadíssimo'];
+        ibjjf = names[cuts.findIndex(c => w <= c)] || 'Pesadíssimo';
+        cbjje = ibjjf;
+        ajp = Math.ceil(w / 5) * 5 + ' kg';
+      } else if (isF) {
+        const list = [[48.5,'Galo'],[53.5,'Pluma'],[58.5,'Pena'],[64,'Leve'],[69,'Médio'],[74,'Meio-Pesado'],[79.3,'Pesado']];
+        ibjjf = (list.find(x => w <= x[0]) || [0,'Super-Pesado'])[1];
+        cbjje = ibjjf;
+        const aList = [49, 55, 62, 70, 95];
+        ajp = (aList.find(x => w <= x) || 95) + ' kg';
+      } else {
+        const list = [[57.5,'Galo'],[64,'Pluma'],[70,'Pena'],[76,'Leve'],[82.3,'Médio'],[88.3,'Meio-Pesado'],[94.3,'Pesado'],[100.5,'Super-Pesado']];
+        ibjjf = (list.find(x => w <= x[0]) || [0,'Pesadíssimo'])[1];
+        const cList = [[57,'Galo'],[64,'Pluma'],[70,'Pena'],[76,'Leve'],[82.5,'Médio'],[88.5,'Meio-Pesado'],[94.5,'Pesado'],[100.5,'Super-Pesado']];
+        cbjje = (cList.find(x => w <= x[0]) || [0,'Pesadíssimo'])[1];
+        const aList = [56, 62, 69, 77, 85, 94, 120];
+        ajp = (aList.find(x => w <= x) || 120) + ' kg';
+      }
+      return { ibjjf, cbjje, ajp };
+    }
+
+    function updateWeightPreview(prefix) {
+      const nasc = document.getElementById(prefix + '-nasc').value;
+      const sexo = document.getElementById(prefix + '-sexo').value;
+      const peso = document.getElementById(prefix + '-peso').value;
+      const el = document.getElementById(prefix + '-weight-preview');
+      if (!peso) { el.classList.add('hidden'); return; }
+      const c = calcCategories(nasc, sexo, peso);
+      el.classList.remove('hidden');
+      el.innerHTML = `<b>IBJJF/CBJJ:</b> ${c.ibjjf} &nbsp;|&nbsp; <b>CBJJE:</b> ${c.cbjje} &nbsp;|&nbsp; <b>AJP:</b> ${c.ajp}`;
+    }
+
+    function renderBeltBar(belt, stripes = 0) {
+      const color = BELT_COLORS[belt] || '#f4f4f5';
+      const isBlack = belt === 'Preta';
+      let center = '';
+      if (belt.includes('/Branca')) center = `<div class="belt-center-stripe" style="background:#fff;"></div>`;
+      if (belt.includes('/Preta')) center = `<div class="belt-center-stripe" style="background:#111;"></div>`;
+      let sHtml = '';
+      for (let i = 0; i < (stripes || 0); i++) sHtml += `<span class="stripe"></span>`;
+      return `<div class="belt-bar" style="background:${color};">${center}<div class="belt-tip ${isBlack ? 'black' : ''}">${sHtml}</div></div>`;
+    }
+
+    function getMonthBirthdays() {
+      const now = new Date();
+      const curM = now.getMonth() + 1;
+      const curD = now.getDate();
+      const all = [...appState.staff.map(s => ({ ...s, kind: 'Equipe' })), ...appState.students.map(a => ({ ...a, kind: 'Aluno' }))];
+      return all.filter(p => {
+        if (!p.nascimento || !p.nascimento.includes('/')) return false;
+        const [d, m] = p.nascimento.split('/').map(Number);
+        return m === curM;
+      }).map(p => {
+        const [d, m] = p.nascimento.split('/').map(Number);
+        return { ...p, day: d, month: m, isToday: d === curD && m === curM };
+      }).sort((a, b) => a.day - b.day);
+    }
+
+    function getNewsItems() {
+      const items = appState.notices.map(n => `📢 ${n.text}`);
+      appState.events.forEach(e => items.push(`🏆 ${e.title} (${e.date}) • ${e.local}`));
+      getMonthBirthdays().forEach(b => {
+        items.push(b.isToday
+          ? `🎉 Aniversário hoje: ${b.name} — Faixa ${b.belt} ${b.stripes || 0}°`
+          : `🎂 Aniversário em ${String(b.day).padStart(2,'0')}/${String(b.month).padStart(2,'0')}: ${b.name} — Faixa ${b.belt}`
+        );
+      });
+      return items.length ? items : ['CT Jiu-Jitsu Rifaina - JV Team'];
+    }
+
+    function rotateNews() {
+      const el = document.getElementById('login-news');
+      const items = getNewsItems();
+      el.textContent = items[newsIndex % items.length];
+      newsIndex++;
+    }
+
+    function initSelects() {
+      const tOpts = appState.turmas.map(t => `<option value="${t.id}">${t.nome} (${t.horario})</option>`).join('');
+      ['att-turma', 'reg-turma', 'sm-turma'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = tOpts;
+      });
+      const bOpts = BELTS.map(b => `<option value="${b}">${b}</option>`).join('');
+      ['sm-belt', 'stf-belt'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = bOpts;
+      });
+    }
+
+    function handleLogin() {
+      const u = document.getElementById('login-user').value.trim().toLowerCase();
+      const p = document.getElementById('login-pass').value;
+      const st = appState.staff.find(x => x.user.toLowerCase() === u && x.pass === p);
+      if (st) { currentUser = { ...st }; enterApp(); return; }
+      const al = appState.students.find(x => x.user.toLowerCase() === u && x.pass === p);
+      if (al) { currentUser = { ...al, role: 'aluno' }; enterApp(); return; }
+      showToast('Usuário ou senha incorretos.', true);
+    }
+
+    function enterApp() {
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-view').classList.remove('hidden');
+      document.getElementById('user-subtitle').textContent = `${currentUser.name} • ${currentUser.role === 'admin' ? 'Master Admin' : currentUser.role === 'instrutor' ? 'Instrutor' : 'Aluno'}`;
+      document.getElementById('nav-prof-btn').classList.toggle('hidden', !isStaff());
+      document.getElementById('btn-add-notice').classList.toggle('hidden', !isStaff());
+      document.getElementById('btn-add-event').classList.toggle('hidden', !isStaff());
+      document.getElementById('btn-add-staff').classList.toggle('hidden', !isAdmin());
+      document.getElementById('staff-att-controls').classList.toggle('hidden', !isStaff());
+      document.getElementById('staff-grad-config').classList.toggle('hidden', !isStaff());
+      document.getElementById('student-self-btn-wrap').classList.toggle('hidden', isStaff());
+      document.getElementById('att-date').value = new Date().toISOString().split('T')[0];
+      initSelects();
+      switchTab('mural');
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      document.getElementById('app-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+    }
+
+    function switchTab(tab) {
+      ['mural','chamada','graduacao','eventos','professor'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'mural') renderMural();
+      if (tab === 'chamada') renderChamada();
+      if (tab === 'graduacao') renderGraduacao();
+      if (tab === 'eventos') renderEventos();
+      if (tab === 'professor') { renderProfAlunos(); renderProfEquipe(); renderProfTurmas(); renderConfig(); }
+    }
+
+    function renderMural() {
+      // Birthdays
+      const bdays = getMonthBirthdays();
+      document.getElementById('birthdays-list').innerHTML = bdays.length
+        ? bdays.map(b => `
+          <div class="card-2">
+            <div class="space-between">
+              <b>${b.name}</b>
+              <span class="badge ${b.isToday ? 'badge-green' : 'badge-purple'}">${b.isToday ? 'É hoje! 🎉' : `${String(b.day).padStart(2,'0')}/${String(b.month).padStart(2,'0')}`}</span>
+            </div>
+            ${renderBeltBar(b.belt, b.stripes)}
+            <div class="muted small">Faixa ${b.belt} ${b.stripes || 0}° • ${b.kind}</div>
+          </div>`).join('')
+        : '<p class="muted small">Nenhum aniversariante este mês.</p>';
+
+      // Turmas
+      const visibleTurmas = isStaff() ? appState.turmas : appState.turmas.filter(t => t.id === currentUser.turma);
+      document.getElementById('mural-turmas-list').innerHTML = visibleTurmas.map(t => {
+        const count = isStaff() ? appState.students.filter(a => a.turma === t.id).length : 1;
+        return `
+          <div class="card-2 clickable" onclick="openTurmaStudentsModal('${t.id}')">
+            <div class="space-between">
+              <div><b>${t.nome}</b><div class="muted small">🕒 ${t.horario}</div></div>
+              <span class="badge badge-purple">${count} aluno${count === 1 ? '' : 's'}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Notices + Events
+      const nHtml = appState.notices.map(n => `
+        <div class="card-2 space-between">
+          <span>${n.text}</span>
+          ${isStaff() ? `<button class="btn btn-red btn-sm" onclick="deleteNotice('${n.id}')">X</button>` : ''}
+        </div>`).join('');
+      const eHtml = appState.events.map(e => `
+        <div class="card-2 clickable" onclick="switchTab('eventos')">
+          <div class="space-between"><b>🏆 ${e.title}</b><span class="badge badge-purple">${e.fed}</span></div>
+          <div class="muted small">${e.date} • ${e.local} • ${(e.inscritos || []).length} inscritos</div>
+        </div>`).join('');
+      document.getElementById('notices-list').innerHTML = (nHtml + eHtml) || '<p class="muted small">Sem avisos.</p>';
+    }
+
+    function openTurmaStudentsModal(turmaId) {
+      const t = appState.turmas.find(x => x.id === turmaId);
+      if (!t) return;
+      document.getElementById('tsm-title').textContent = t.nome;
+      const list = isStaff()
+        ? appState.students.filter(a => a.turma === turmaId)
+        : appState.students.filter(a => a.id === currentUser.id);
+      document.getElementById('tsm-list').innerHTML = list.length
+        ? list.map(a => `
+          <div class="card-2">
+            <div class="space-between">
+              <b>${a.name}</b>
+              ${isStaff() ? `<button class="btn btn-secondary btn-sm" onclick="closeModal('turma-students-modal'); openStudentModal('${a.id}')">Editar</button>` : ''}
+            </div>
+            ${renderBeltBar(a.belt, a.stripes)}
+            <div class="muted small">Faixa ${a.belt} ${a.stripes || 0}° • Kimono: ${a.kimonoTamanho || '—'} (${a.kimonoCor || '—'}) • Tam. Faixa: ${a.faixaTamanho || '—'}</div>
+          </div>`).join('')
+        : '<p class="muted small">Nenhum aluno nesta turma.</p>';
+      openModal('turma-students-modal');
+    }
+
+    // Distance calculation (Haversine) in meters
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon/2)**2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function renderChamada() {
+      const date = document.getElementById('att-date').value;
+      if (!isStaff()) {
+        const me = appState.students.find(a => a.id === currentUser.id);
+        if (!me) return;
+        const status = (me.attendance || {})[date] || '';
+        const note = (me.attendanceNotes || {})[date] || '';
+        const statusBadge = status === 'P' ? '<span class="badge badge-green">Presente</span>'
+          : status === 'J' ? '<span class="badge badge-yellow">Falta justificada</span>'
+          : '<span class="badge">Sem registro</span>';
+        document.getElementById('chamada-list').innerHTML = `
+          <div class="card">
+            <div class="space-between"><b>${me.name}</b>${statusBadge}</div>
+            ${renderBeltBar(me.belt, me.stripes)}
+            <div class="muted small" style="margin-bottom:10px;">Faixa ${me.belt} ${me.stripes || 0}° • Kimono: ${me.kimonoTamanho || '—'} (${me.kimonoCor || '—'}) • Tam. Faixa: ${me.faixaTamanho || '—'}</div>
+            <div class="row-wrap">
+              <button class="btn btn-green btn-sm" onclick="studentMarkPresent('${me.id}','${date}')">✅ Presente</button>
+              <button class="btn btn-secondary btn-sm" onclick="document.getElementById('just-box').classList.toggle('hidden')">📝 Justificar falta</button>
+            </div>
+            <div id="just-box" class="${status === 'J' ? '' : 'hidden'}" style="margin-top:10px;">
+              <label>Motivo da falta</label>
+              <textarea id="just-note-input" rows="2" placeholder="Digite o motivo...">${note}</textarea>
+              <button class="btn btn-sm" onclick="studentSaveJust('${me.id}','${date}')">Salvar justificativa</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const turma = document.getElementById('att-turma').value;
+      const q = document.getElementById('att-search').value.toLowerCase();
+      const list = appState.students.filter(a => a.turma === turma && a.name.toLowerCase().includes(q));
+      document.getElementById('chamada-list').innerHTML = list.length
+        ? list.map(a => {
+          const st = (a.attendance || {})[date] || '';
+          const note = (a.attendanceNotes || {})[date] || '';
+          return `
+            <div class="card">
+              <div class="space-between">
+                <b>${a.name}</b>
+                <div class="row">
+                  <button class="btn btn-sm ${st === 'P' ? 'btn-green' : 'btn-secondary'}" onclick="setAtt('${a.id}','${date}','P')">P</button>
+                  <button class="btn btn-sm ${st === 'F' ? 'btn-red' : 'btn-secondary'}" onclick="setAtt('${a.id}','${date}','F')">F</button>
+                  <button class="btn btn-sm ${st === 'J' ? '' : 'btn-secondary'}" onclick="setAtt('${a.id}','${date}','J')">J</button>
+                </div>
+              </div>
+              ${renderBeltBar(a.belt, a.stripes)}
+              ${note ? `<div class="small" style="color:#fde047; margin-top:4px;">Justificativa: ${note}</div>` : ''}
+            </div>`;
+        }).join('')
+        : '<p class="muted small">Nenhum aluno nesta turma.</p>';
+    }
+
+    function studentMarkPresent(studentId, date) {
+      const cfg = appState.config;
+      if (cfg.geoEnabled && cfg.geoLat && cfg.geoLng) {
+        if (!navigator.geolocation) {
+          showToast('Seu navegador não suporta GPS.', true);
+          return;
+        }
+        showToast('Verificando localização...');
+        navigator.geolocation.getCurrentPosition(pos => {
+          const dist = Math.round(haversineMeters(pos.coords.latitude, pos.coords.longitude, parseFloat(cfg.geoLat), parseFloat(cfg.geoLng)));
+          const maxR = parseFloat(cfg.geoRadius) || 100;
+          if (dist > maxR) {
+            showToast(`Você está a ${dist}m do CT (limite: ${maxR}m).`, true);
+          } else {
+            setAtt(studentId, date, 'P');
+            showToast(`Presença confirmada! (${dist}m do CT)`);
+          }
+        }, () => {
+          showToast('Não foi possível obter a localização. Verifique a permissão de GPS.', true);
+        }, { enableHighAccuracy: true, timeout: 10000 });
+        return;
+      }
+      setAtt(studentId, date, 'P');
+      showToast('Presença registrada!');
+    }
+
+    function studentSaveJust(studentId, date) {
+      const a = appState.students.find(x => x.id === studentId);
+      if (!a) return;
+      a.attendance = a.attendance || {};
+      a.attendanceNotes = a.attendanceNotes || {};
+      a.attendance[date] = 'J';
+      a.attendanceNotes[date] = document.getElementById('just-note-input').value.trim();
+      saveState();
+      renderChamada();
+      showToast('Justificativa salva!');
+    }
+
+    function setAtt(id, date, status) {
+      const a = appState.students.find(x => x.id === id);
+      if (!a) return;
+      a.attendance = a.attendance || {};
+      a.attendance[date] = status;
+      saveState();
+      renderChamada();
+    }
+
+    function markAllPresent(flag) {
+      const date = document.getElementById('att-date').value;
+      const turma = document.getElementById('att-turma').value;
+      appState.students.filter(a => a.turma === turma).forEach(a => {
+        a.attendance = a.attendance || {};
+        if (flag) a.attendance[date] = 'P'; else delete a.attendance[date];
+      });
+      saveState();
+      renderChamada();
+    }
+
+    function shareAttendanceWhatsApp() {
+      const date = document.getElementById('att-date').value;
+      const turmaId = document.getElementById('att-turma').value;
+      const t = appState.turmas.find(x => x.id === turmaId);
+      const list = appState.students.filter(a => a.turma === turmaId);
+      const lines = list.map(a => `- ${a.name}: ${(a.attendance || {})[date] || '—'}`).join('\n');
+      const txt = `Chamada ${t ? t.nome : ''} (${date})\n${lines}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    function countPresences(student) {
+      return Object.values(student.attendance || {}).filter(v => v === 'P').length;
+    }
+
+    function saveGradGoals() {
+      appState.config.classesPerStripe = Math.max(1, parseInt(document.getElementById('cfg-stripe-goal').value) || 20);
+      appState.config.classesPerBelt = Math.max(1, parseInt(document.getElementById('cfg-belt-goal').value) || 80);
+      saveState();
+      renderGraduacao();
+      showToast('Metas de graduação atualizadas!');
+    }
+
+    function renderGraduacao() {
+      const sGoal = appState.config.classesPerStripe || 20;
+      const bGoal = appState.config.classesPerBelt || 80;
+      document.getElementById('cfg-stripe-goal').value = sGoal;
+      document.getElementById('cfg-belt-goal').value = bGoal;
+      const list = isStaff() ? appState.students : appState.students.filter(a => a.id === currentUser.id);
+      document.getElementById('graduacao-list').innerHTML = list.map(a => {
+        const pres = countPresences(a);
+        const pct = Math.min(100, Math.round((pres / bGoal) * 100));
+        const aptoBelt = pres >= bGoal;
+        const aptoStripe = pres >= sGoal && (a.stripes || 0) < 4;
+        return `
+          <div class="card">
+            <div class="space-between">
+              <b>${a.name}</b>
+              <span class="badge ${aptoBelt ? 'badge-green' : aptoStripe ? 'badge-purple' : ''}">${aptoBelt ? 'Apto p/ Faixa' : aptoStripe ? 'Apto p/ Grau' : `${pres}/${bGoal} aulas`}</span>
+            </div>
+            <div class="muted small" style="margin-top:4px;">Faixa ${a.belt} • ${a.stripes || 0}° grau • Presenças: ${pres}</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join('');
+    }
+
+    function openGradListModal() {
+      const sGoal = appState.config.classesPerStripe || 20;
+      const bGoal = appState.config.classesPerBelt || 80;
+      const aptos = appState.students.filter(a => {
+        const p = countPresences(a);
+        return p >= bGoal || (p >= sGoal && (a.stripes || 0) < 4);
+      });
+      document.getElementById('grad-modal-content').innerHTML = aptos.length
+        ? aptos.map(a => `<div class="card-2"><b>${a.name}</b> — Faixa ${a.belt} ${a.stripes || 0}° (${countPresences(a)} aulas)</div>`).join('')
+        : '<p class="muted small">Nenhum aluno atingiu a meta ainda.</p>';
+      openModal('grad-list-modal');
+    }
+
+    function copyGradList() {
+      const txt = document.getElementById('grad-modal-content').innerText;
+      navigator.clipboard?.writeText(txt).then(() => showToast('Lista copiada!')).catch(() => showToast('Copie manualmente.'));
+    }
+
+    function renderEventos() {
+      document.getElementById('events-list').innerHTML = appState.events.map(e => {
+        const enrolled = e.inscritos || [];
+        const amI = enrolled.includes(currentUser.id);
+        return `
+          <div class="card">
+            <div class="space-between"><b>🏆 ${e.title}</b><span class="badge badge-purple">${e.fed}</span></div>
+            <div class="muted small" style="margin:4px 0 10px;">${e.date} • ${e.local} • ${enrolled.length} inscrito(s)</div>
+            <div class="row-wrap">
+              <button class="btn btn-sm ${amI ? 'btn-red' : 'btn-green'}" onclick="toggleEventSelf('${e.id}')">${amI ? 'Cancelar inscrição' : 'Quero participar'}</button>
+              ${isStaff() ? `<button class="btn btn-secondary btn-sm" onclick="openEventRegModal('${e.id}')">Gerenciar Inscritos</button>` : ''}
+              ${isStaff() ? `<button class="btn btn-red btn-sm" onclick="deleteEvent('${e.id}')">Excluir</button>` : ''}
+            </div>
+          </div>`;
+      }).join('') || '<p class="muted small">Nenhum evento cadastrado.</p>';
+    }
+
+    function toggleEventSelf(evId) {
+      const e = appState.events.find(x => x.id === evId);
+      if (!e) return;
+      e.inscritos = e.inscritos || [];
+      if (e.inscritos.includes(currentUser.id)) e.inscritos = e.inscritos.filter(id => id !== currentUser.id);
+      else e.inscritos.push(currentUser.id);
+      saveState();
+      renderEventos();
+    }
+
+    function openEventRegModal(evId) {
+      activeEventRegId = evId;
+      const e = appState.events.find(x => x.id === evId);
+      document.getElementById('erm-title').textContent = `Inscritos: ${e.title}`;
+      document.getElementById('erm-search').value = '';
+      renderEventRegList();
+      openModal('event-reg-modal');
+    }
+
+    function renderEventRegList() {
+      const e = appState.events.find(x => x.id === activeEventRegId);
+      const q = document.getElementById('erm-search').value.toLowerCase();
+      const people = [...appState.staff, ...appState.students].filter(p => p.name.toLowerCase().includes(q));
+      document.getElementById('erm-list').innerHTML = people.map(p => {
+        const on = (e.inscritos || []).includes(p.id);
+        return `
+          <div class="card-2 space-between">
+            <span><b>${p.name}</b> <span class="muted small">(${p.belt})</span></span>
+            <button class="btn btn-sm ${on ? 'btn-red' : 'btn-green'}" onclick="toggleEventPerson('${p.id}')">${on ? 'Remover' : 'Adicionar'}</button>
+          </div>`;
+      }).join('');
+    }
+
+    function toggleEventPerson(pid) {
+      const e = appState.events.find(x => x.id === activeEventRegId);
+      e.inscritos = e.inscritos || [];
+      if (e.inscritos.includes(pid)) e.inscritos = e.inscritos.filter(id => id !== pid);
+      else e.inscritos.push(pid);
+      saveState();
+      renderEventRegList();
+      renderEventos();
+    }
+
+    function deleteEvent(id) {
+      appState.events = appState.events.filter(x => x.id !== id);
+      saveState();
+      renderEventos();
+    }
+
+    function setProfSub(sub, btn) {
+      ['alunos','equipe','turmas','config'].forEach(s => document.getElementById('prof-' + s).classList.toggle('hidden', s !== sub));
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (sub === 'config') renderConfig();
+    }
+
+    function renderProfAlunos() {
+      const q = document.getElementById('prof-student-search').value.toLowerCase();
+      const list = appState.students.filter(a => a.name.toLowerCase().includes(q));
+      document.getElementById('alunos-count').textContent = `${list.length} aluno(s)`;
+      document.getElementById('prof-alunos-list').innerHTML = list.map(a => {
+        const c = calcCategories(a.nascimento, a.sexo, a.peso);
+        return `
+          <div class="card">
+            <div class="space-between">
+              <b>${a.name}</b>
+              <div class="row">
+                <button class="btn btn-secondary btn-sm" onclick="openStudentModal('${a.id}')">Editar</button>
+                <button class="btn btn-red btn-sm" onclick="deleteStudent('${a.id}')">X</button>
+              </div>
+            </div>
+            ${renderBeltBar(a.belt, a.stripes)}
+            <div class="muted small">Faixa ${a.belt} ${a.stripes || 0}° • ${a.peso || '—'}kg</div>
+            <div class="muted small">IBJJF: ${c.ibjjf} | CBJJE: ${c.cbjje} | AJP: ${c.ajp}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderProfEquipe() {
+      document.getElementById('prof-equipe-list').innerHTML = appState.staff.map(s => {
+        const canEdit = isAdmin() || s.id === currentUser.id;
+        return `
+          <div class="card">
+            <div class="space-between">
+              <b>${s.name}</b>
+              ${canEdit ? `<button class="btn btn-secondary btn-sm" onclick="openStaffModal('${s.id}')">Editar</button>` : ''}
+            </div>
+            ${renderBeltBar(s.belt, s.stripes)}
+            <div class="muted small">Faixa ${s.belt} ${s.stripes || 0}° • ${s.role}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderProfTurmas() {
+      document.getElementById('prof-turmas-list').innerHTML = appState.turmas.map(t => {
+        const cnt = appState.students.filter(a => a.turma === t.id).length;
+        return `
+          <div class="card clickable" onclick="openTurmaStudentsModal('${t.id}')">
+            <div class="space-between"><b>${t.nome}</b><span class="badge badge-purple">${cnt} alunos</span></div>
+            <div class="muted small">🕒 ${t.horario}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderConfig() {
+      const c = appState.config;
+      document.getElementById('last-backup-label').textContent = `Último backup: ${c.lastBackup || 'nunca'}`;
+      document.getElementById('cfg-geo-enabled').checked = !!c.geoEnabled;
+      document.getElementById('cfg-geo-lat').value = c.geoLat || '';
+      document.getElementById('cfg-geo-lng').value = c.geoLng || '';
+      document.getElementById('cfg-geo-radius').value = c.geoRadius || 100;
+      document.getElementById('geo-status').innerHTML = (c.geoLat && c.geoLng)
+        ? `<span style="color:#4ade80;">✅ Coordenadas salvas (${c.geoLat}, ${c.geoLng})</span>`
+        : `<span style="color:#facc15;">⚠️ Coordenadas não configuradas</span>`;
+    }
+
+    function saveGeoConfig() {
+      appState.config.geoEnabled = document.getElementById('cfg-geo-enabled').checked;
+      appState.config.geoLat = document.getElementById('cfg-geo-lat').value.trim();
+      appState.config.geoLng = document.getElementById('cfg-geo-lng').value.trim();
+      appState.config.geoRadius = parseInt(document.getElementById('cfg-geo-radius').value) || 100;
+      saveState();
+      renderConfig();
+    }
+
+    function fillCurrentLocation() {
+      if (!navigator.geolocation) {
+        showToast('Navegador sem suporte a GPS.', true);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(pos => {
+        document.getElementById('cfg-geo-lat').value = pos.coords.latitude.toFixed(6);
+        document.getElementById('cfg-geo-lng').value = pos.coords.longitude.toFixed(6);
+        saveGeoConfig();
+        showToast('Localização do CT salva!');
+      }, () => {
+        showToast('Não foi possível obter a localização. Verifique a permissão de GPS.', true);
+      }, { enableHighAccuracy: true, timeout: 10000 });
+    }
+
+    async function exportBackup() {
+      const stamp = new Date().toLocaleString('pt-BR');
+      appState.config.lastBackup = stamp;
+      saveState();
+      renderConfig();
+      const data = JSON.stringify(appState, null, 2);
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: `backup-ct-rifaina-${new Date().toISOString().slice(0,10)}.json`,
+            types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+          });
+          const w = await handle.createWritable();
+          await w.write(data);
+          await w.close();
+          showToast('Backup salvo com sucesso!');
+          return;
+        } catch (e) { if (e.name === 'AbortError') return; }
+      }
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-ct-rifaina-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup baixado!');
+    }
+
+    function importBackup(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.students && parsed.staff && parsed.turmas) {
+            appState = parsed;
+            saveState();
+            showToast('Backup importado com sucesso!');
+            initSelects();
+            renderConfig();
+          } else showToast('Arquivo inválido.', true);
+        } catch { showToast('Erro ao ler arquivo JSON.', true); }
+      };
+      reader.readAsText(file);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function openRegisterModal() { initSelects(); openModal('register-modal'); }
+    function submitRegister() {
+      const name = document.getElementById('reg-name').value.trim();
+      const user = document.getElementById('reg-user').value.trim().toLowerCase();
+      const pass = document.getElementById('reg-pass').value;
+      if (!name || !user || !pass) return showToast('Preencha nome, usuário e senha.', true);
+      appState.students.push({
+        id: 'a' + Date.now(), name, user, pass,
+        nascimento: document.getElementById('reg-nasc').value.trim(),
+        sexo: document.getElementById('reg-sexo').value,
+        peso: parseFloat(document.getElementById('reg-peso').value) || 0,
+        turma: document.getElementById('reg-turma').value,
+        belt: 'Branca', stripes: 0,
+        kimonoTamanho: document.getElementById('reg-kimono-tam').value.trim(),
+        kimonoCor: document.getElementById('reg-kimono-cor').value,
+        faixaTamanho: document.getElementById('reg-faixa-tam').value.trim(),
+        attendance: {}, attendanceNotes: {}
+      });
+      saveState();
+      closeModal('register-modal');
+      showToast('Conta criada! Faça login.');
+    }
+
+    function openStudentProfileModal() {
+      const me = appState.students.find(a => a.id === currentUser.id);
+      if (!me) return;
+      document.getElementById('sp-name').value = me.name;
+      document.getElementById('sp-pass').value = '';
+      document.getElementById('sp-nasc').value = me.nascimento || '';
+      document.getElementById('sp-sexo').value = me.sexo || 'M';
+      document.getElementById('sp-peso').value = me.peso || '';
+      document.getElementById('sp-kimono-tam').value = me.kimonoTamanho || '';
+      document.getElementById('sp-kimono-cor').value = me.kimonoCor || 'Branco';
+      document.getElementById('sp-faixa-tam').value = me.faixaTamanho || '';
+      updateWeightPreview('sp');
+      openModal('student-profile-modal');
+    }
+
+    function saveStudentProfile() {
+      const me = appState.students.find(a => a.id === currentUser.id);
+      if (!me) return;
+      me.name = document.getElementById('sp-name').value.trim() || me.name;
+      const np = document.getElementById('sp-pass').value;
+      if (np) me.pass = np;
+      me.nascimento = document.getElementById('sp-nasc').value.trim();
+      me.sexo = document.getElementById('sp-sexo').value;
+      me.peso = parseFloat(document.getElementById('sp-peso').value) || 0;
+      me.kimonoTamanho = document.getElementById('sp-kimono-tam').value.trim();
+      me.kimonoCor = document.getElementById('sp-kimono-cor').value;
+      me.faixaTamanho = document.getElementById('sp-faixa-tam').value.trim();
+      currentUser = { ...me, role: 'aluno' };
+      saveState();
+      closeModal('student-profile-modal');
+      showToast('Perfil atualizado!');
+      renderMural();
+    }
+
+    function openStudentModal(id = '') {
+      initSelects();
+      const a = appState.students.find(x => x.id === id);
+      document.getElementById('sm-id').value = id;
+      document.getElementById('sm-title').textContent = a ? 'Editar Aluno' : 'Novo Aluno';
+      document.getElementById('sm-name').value = a ? a.name : '';
+      document.getElementById('sm-user').value = a ? a.user : '';
+      document.getElementById('sm-pass').value = a ? a.pass : '123456';
+      document.getElementById('sm-nasc').value = a ? a.nascimento : '';
+      document.getElementById('sm-sexo').value = a ? a.sexo : 'M';
+      document.getElementById('sm-peso').value = a ? a.peso : '';
+      document.getElementById('sm-turma').value = a ? a.turma : appState.turmas[0].id;
+      document.getElementById('sm-belt').value = a ? a.belt : 'Branca';
+      document.getElementById('sm-stripes').value = a ? (a.stripes || 0) : 0;
+      document.getElementById('sm-kimono-tam').value = a ? a.kimonoTamanho : '';
+      document.getElementById('sm-kimono-cor').value = a ? a.kimonoCor : 'Branco';
+      document.getElementById('sm-faixa-tam').value = a ? a.faixaTamanho : '';
+      updateWeightPreview('sm');
+      openModal('student-modal');
+    }
+
+    function saveStudent() {
+      const id = document.getElementById('sm-id').value;
+      const obj = {
+        name: document.getElementById('sm-name').value.trim(),
+        user: document.getElementById('sm-user').value.trim().toLowerCase(),
+        pass: document.getElementById('sm-pass').value || '123456',
+        nascimento: document.getElementById('sm-nasc').value.trim(),
+        sexo: document.getElementById('sm-sexo').value,
+        peso: parseFloat(document.getElementById('sm-peso').value) || 0,
+        turma: document.getElementById('sm-turma').value,
+        belt: document.getElementById('sm-belt').value,
+        stripes: parseInt(document.getElementById('sm-stripes').value) || 0,
+        kimonoTamanho: document.getElementById('sm-kimono-tam').value.trim(),
+        kimonoCor: document.getElementById('sm-kimono-cor').value,
+        faixaTamanho: document.getElementById('sm-faixa-tam').value.trim()
+      };
+      if (id) {
+        const idx = appState.students.findIndex(x => x.id === id);
+        appState.students[idx] = { ...appState.students[idx], ...obj };
+      } else {
+        appState.students.push({ id: 'a' + Date.now(), ...obj, attendance: {}, attendanceNotes: {} });
+      }
+      saveState();
+      closeModal('student-modal');
+      renderProfAlunos();
+      showToast('Aluno salvo!');
+    }
+
+    function deleteStudent(id) {
+      if (!confirm('Remover este aluno?')) return;
+      appState.students = appState.students.filter(x => x.id !== id);
+      saveState();
+      renderProfAlunos();
+    }
+
+    function openNoticeModal() { document.getElementById('nt-text').value = ''; openModal('notice-modal'); }
+    function saveNotice() {
+      const text = document.getElementById('nt-text').value.trim();
+      if (!text) return;
+      appState.notices.unshift({ id: 'n' + Date.now(), text });
+      saveState();
+      closeModal('notice-modal');
+      renderMural();
+    }
+    function deleteNotice(id) {
+      appState.notices = appState.notices.filter(x => x.id !== id);
+      saveState();
+      renderMural();
+    }
+
+    function openEventModal() { openModal('event-modal'); }
+    function saveEvent() {
+      const title = document.getElementById('ev-title').value.trim();
+      if (!title) return;
+      appState.events.push({
+        id: 'e' + Date.now(),
+        title,
+        date: document.getElementById('ev-date').value.trim(),
+        local: document.getElementById('ev-local').value.trim(),
+        fed: document.getElementById('ev-fed').value,
+        inscritos: []
+      });
+      saveState();
+      closeModal('event-modal');
+      renderEventos();
+    }
+
+    function openStaffModal(id = '') {
+      initSelects();
+      const s = appState.staff.find(x => x.id === id);
+      document.getElementById('stf-id').value = id;
+      document.getElementById('stf-name').value = s ? s.name : '';
+      document.getElementById('stf-user').value = s ? s.user : '';
+      document.getElementById('stf-pass').value = s ? s.pass : '123456';
+      document.getElementById('stf-role').value = s ? s.role : 'instrutor';
+      document.getElementById('stf-nasc').value = s ? s.nascimento : '';
+      document.getElementById('stf-belt').value = s ? s.belt : 'Roxa';
+      document.getElementById('stf-stripes').value = s ? (s.stripes || 0) : 0;
+      openModal('staff-modal');
+    }
+    function saveStaff() {
+      const id = document.getElementById('stf-id').value;
+      const obj = {
+        name: document.getElementById('stf-name').value.trim(),
+        user: document.getElementById('stf-user').value.trim().toLowerCase(),
+        pass: document.getElementById('stf-pass').value || '123456',
+        role: document.getElementById('stf-role').value,
+        nascimento: document.getElementById('stf-nasc').value.trim(),
+        belt: document.getElementById('stf-belt').value,
+        stripes: parseInt(document.getElementById('stf-stripes').value) || 0
+      };
+      if (id) {
+        const idx = appState.staff.findIndex(x => x.id === id);
+        appState.staff[idx] = { ...appState.staff[idx], ...obj };
+      } else {
+        appState.staff.push({ id: 's' + Date.now(), ...obj });
+      }
+      saveState();
+      closeModal('staff-modal');
+      renderProfEquipe();
+      showToast('Equipe atualizada!');
+    }
+
+    rotateNews();
+    newsTimer = setInterval(rotateNews, 4000);
+  </script>
+</body>
+</html>
