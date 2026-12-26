@@ -21,6 +21,7 @@
       --green: #16a34a;
       --red: #dc2626;
       --yellow: #eab308;
+      --blue: #2563eb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; }
@@ -41,6 +42,8 @@
     .btn-secondary { background: #262636; color: var(--text); border: 1px solid var(--border); }
     .btn-green { background: var(--green); }
     .btn-red { background: var(--red); }
+    .btn-blue { background: var(--blue); }
+    .btn-yellow { background: #a16207; }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
     .btn-block { width: 100%; }
     input, select, textarea {
@@ -68,11 +71,11 @@
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       background: #12121a; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; padding: 8px 4px;
+      display: flex; justify-content: space-around; padding: 8px 2px;
     }
     .nav-btn {
-      background: none; border: none; color: var(--muted); font-size: 0.72rem;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 10px;
+      background: none; border: none; color: var(--muted); font-size: 0.68rem;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 6px;
     }
     .nav-btn.active { color: #c084fc; font-weight: 700; }
 
@@ -132,6 +135,32 @@
     .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .switch-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; cursor: pointer; }
     .switch-row input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+    .turmas-checklist {
+      background: #0f0f16; border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; margin-top: 4px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .turma-check-item {
+      display: flex; align-items: center; gap: 10px; font-size: 0.86rem; color: var(--text);
+      padding: 4px 2px; cursor: pointer;
+    }
+    .turma-check-item input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
+
+    /* TIMER & SCOREBOARD */
+    .timer-display {
+      font-size: 3.4rem; font-weight: 800; text-align: center; letter-spacing: 2px;
+      font-variant-numeric: tabular-nums; padding: 14px 0; color: #fff;
+    }
+    .timer-display.ending { color: #facc15; }
+    .timer-display.done { color: #f87171; }
+    .score-card {
+      border-radius: 14px; padding: 12px; border: 1px solid var(--border);
+    }
+    .score-card.p1 { background: linear-gradient(180deg, #1e3a8a33, #15151d); border-color: #2563eb66; }
+    .score-card.p2 { background: linear-gradient(180deg, #581c8733, #15151d); border-color: #9333ea66; }
+    .score-num { font-size: 3.2rem; font-weight: 900; text-align: center; line-height: 1; margin: 8px 0; font-variant-numeric: tabular-nums; }
+    .score-sub { display: flex; justify-content: space-around; font-size: 0.82rem; margin-bottom: 10px; }
+    .score-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
   </style>
 </head>
 <body>
@@ -227,6 +256,66 @@
           </div>
         </div>
         <div id="chamada-list"></div>
+      </section>
+
+      <!-- TIMER & PLACAR -->
+      <section id="tab-timer" class="hidden">
+        <div class="card">
+          <h2>⏱️ Timer de Luta / Rola</h2>
+          <div class="row-wrap" style="justify-content:center; margin-bottom:6px;">
+            <button class="btn btn-secondary btn-sm" onclick="setTimerPreset(300)">5 min</button>
+            <button class="btn btn-secondary btn-sm" onclick="setTimerPreset(360)">6 min</button>
+            <button class="btn btn-secondary btn-sm" onclick="setTimerPreset(420)">7 min</button>
+            <button class="btn btn-secondary btn-sm" onclick="setTimerPreset(600)">10 min</button>
+          </div>
+          <div id="timer-display" class="timer-display">05:00</div>
+          <div class="row" style="justify-content:center;">
+            <button id="timer-toggle-btn" class="btn btn-green" onclick="toggleTimer()">▶ Iniciar</button>
+            <button class="btn btn-secondary" onclick="resetTimer()">↺ Zerar</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="score-card p1">
+            <input id="p1-name" value="Atleta 1" style="text-align:center; font-weight:700; margin-bottom:4px;" />
+            <div id="p1-pts" class="score-num">0</div>
+            <div class="score-sub">
+              <span class="badge badge-yellow">V: <b id="p1-adv">0</b></span>
+              <span class="badge badge-red">P: <b id="p1-pen">0</b></span>
+            </div>
+            <div class="score-btns">
+              <button class="btn btn-blue btn-sm" onclick="addScore(1, 'pts', 2)">+2</button>
+              <button class="btn btn-blue btn-sm" onclick="addScore(1, 'pts', 3)">+3</button>
+              <button class="btn btn-blue btn-sm" onclick="addScore(1, 'pts', 4)">+4</button>
+            </div>
+            <div class="score-btns">
+              <button class="btn btn-yellow btn-sm" onclick="addScore(1, 'adv', 1)">+V</button>
+              <button class="btn btn-red btn-sm" onclick="addScore(1, 'pen', 1)">+P</button>
+              <button class="btn btn-secondary btn-sm" onclick="addScore(1, 'pts', -1)">-1</button>
+            </div>
+          </div>
+
+          <div class="score-card p2">
+            <input id="p2-name" value="Atleta 2" style="text-align:center; font-weight:700; margin-bottom:4px;" />
+            <div id="p2-pts" class="score-num">0</div>
+            <div class="score-sub">
+              <span class="badge badge-yellow">V: <b id="p2-adv">0</b></span>
+              <span class="badge badge-red">P: <b id="p2-pen">0</b></span>
+            </div>
+            <div class="score-btns">
+              <button class="btn btn-sm" onclick="addScore(2, 'pts', 2)">+2</button>
+              <button class="btn btn-sm" onclick="addScore(2, 'pts', 3)">+3</button>
+              <button class="btn btn-sm" onclick="addScore(2, 'pts', 4)">+4</button>
+            </div>
+            <div class="score-btns">
+              <button class="btn btn-yellow btn-sm" onclick="addScore(2, 'adv', 1)">+V</button>
+              <button class="btn btn-red btn-sm" onclick="addScore(2, 'pen', 1)">+P</button>
+              <button class="btn btn-secondary btn-sm" onclick="addScore(2, 'pts', -1)">-1</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary btn-block" style="margin-top:10px;" onclick="resetScoreboard()">🧹 Zerar Placar</button>
       </section>
 
       <!-- GRADUAÇÃO -->
@@ -327,9 +416,10 @@
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="mural" onclick="switchTab('mural')"><span>🏠</span><span>Mural</span></button>
       <button class="nav-btn" data-tab="chamada" onclick="switchTab('chamada')"><span>✅</span><span>Chamada</span></button>
-      <button class="nav-btn" data-tab="graduacao" onclick="switchTab('graduacao')"><span>🥋</span><span>Graduação</span></button>
+      <button class="nav-btn" data-tab="timer" onclick="switchTab('timer')"><span>⏱️</span><span>Timer</span></button>
+      <button class="nav-btn" data-tab="graduacao" onclick="switchTab('graduacao')"><span>🥋</span><span>Grad.</span></button>
       <button class="nav-btn" data-tab="eventos" onclick="switchTab('eventos')"><span>🏆</span><span>Eventos</span></button>
-      <button id="nav-prof-btn" class="nav-btn hidden" data-tab="professor" onclick="switchTab('professor')"><span>⚙️</span><span>Professor</span></button>
+      <button id="nav-prof-btn" class="nav-btn hidden" data-tab="professor" onclick="switchTab('professor')"><span>⚙️</span><span>Prof.</span></button>
     </nav>
   </div>
 
@@ -347,11 +437,10 @@
         <div><label>Data de nascimento (DD/MM/AAAA)</label><input id="reg-nasc" placeholder="26/12/2000" oninput="updateWeightPreview('reg')" /></div>
         <div><label>Sexo</label><select id="reg-sexo" onchange="updateWeightPreview('reg')"><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
       </div>
-      <div class="grid-2">
-        <div><label>Peso (kg)</label><input id="reg-peso" type="number" step="0.1" oninput="updateWeightPreview('reg')" /></div>
-        <div><label>Turma</label><select id="reg-turma"></select></div>
-      </div>
+      <label>Peso (kg)</label><input id="reg-peso" type="number" step="0.1" oninput="updateWeightPreview('reg')" />
       <div id="reg-weight-preview" class="card-2 small muted hidden"></div>
+      <label>Turmas semanais (pode marcar 2 ou mais)</label>
+      <div id="reg-turmas-box" class="turmas-checklist"></div>
       <div class="grid-2">
         <div><label>Tam. Kimono</label><input id="reg-kimono-tam" placeholder="Ex: A2, M2" /></div>
         <div><label>Cor Kimono</label><select id="reg-kimono-cor"><option>Branco</option><option>Azul</option><option>Preto</option></select></div>
@@ -382,7 +471,7 @@
         <div><label>Tam. Kimono</label><input id="sp-kimono-tam" /></div>
         <div><label>Cor Kimono</label><select id="sp-kimono-cor"><option>Branco</option><option>Azul</option><option>Preto</option></select></div>
       </div>
-      <p class="muted small" style="margin-bottom:10px;">Faixa, graus e turma são alterados apenas pelos professores.</p>
+      <p class="muted small" style="margin-bottom:10px;">Faixa, graus e turmas são alterados apenas pelos professores.</p>
       <button class="btn btn-block" onclick="saveStudentProfile()">Salvar Alterações</button>
     </div>
   </div>
@@ -403,11 +492,10 @@
         <div><label>Data de nascimento (DD/MM/AAAA)</label><input id="sm-nasc" oninput="updateWeightPreview('sm')" /></div>
         <div><label>Sexo</label><select id="sm-sexo" onchange="updateWeightPreview('sm')"><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
       </div>
-      <div class="grid-2">
-        <div><label>Peso (kg)</label><input id="sm-peso" type="number" step="0.1" oninput="updateWeightPreview('sm')" /></div>
-        <div><label>Turma</label><select id="sm-turma"></select></div>
-      </div>
+      <label>Peso (kg)</label><input id="sm-peso" type="number" step="0.1" oninput="updateWeightPreview('sm')" />
       <div id="sm-weight-preview" class="card-2 small muted hidden"></div>
+      <label>Turmas semanais (pode marcar 2 ou mais)</label>
+      <div id="sm-turmas-box" class="turmas-checklist"></div>
       <div class="grid-2">
         <div><label>Faixa</label><select id="sm-belt"></select></div>
         <div><label>Graus</label><input id="sm-stripes" type="number" min="0" max="6" /></div>
@@ -556,9 +644,43 @@
       events: []
     });
 
+    function getStudentTurmas(student) {
+      if (!student) return [];
+      if (Array.isArray(student.turmas) && student.turmas.length) {
+        return [...new Set(student.turmas.filter(Boolean))];
+      }
+      if (student.turma) return [student.turma];
+      return [];
+    }
+
+    function studentInTurma(student, turmaId) {
+      return getStudentTurmas(student).includes(turmaId);
+    }
+
+    function renderTurmasChecklist(containerId, selectedIds = []) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const set = new Set(selectedIds);
+      el.innerHTML = appState.turmas.map(t => `
+        <label class="turma-check-item">
+          <input type="checkbox" value="${t.id}" ${set.has(t.id) ? 'checked' : ''} />
+          <span>${t.nome} <span class="muted small">(${t.horario})</span></span>
+        </label>
+      `).join('');
+    }
+
+    function getCheckedTurmas(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return [];
+      return [...el.querySelectorAll('input[type="checkbox"]:checked')].map(i => i.value);
+    }
+
     function normalizeStudent(a) {
+      const turmas = getStudentTurmas(a);
       return {
         ...a,
+        turma: turmas[0] || '',
+        turmas,
         updatedAt: Number(a.updatedAt || 0),
         attendance: a.attendance && typeof a.attendance === 'object' ? a.attendance : {},
         attendanceNotes: a.attendanceNotes && typeof a.attendanceNotes === 'object' ? a.attendanceNotes : {}
@@ -616,6 +738,95 @@
     let pushTimer = null;
     let isSyncing = false;
 
+    // TIMER & SCOREBOARD STATE
+    let timerPreset = 300;
+    let timerSeconds = 300;
+    let timerInterval = null;
+    const score = { 1: { pts: 0, adv: 0, pen: 0 }, 2: { pts: 0, adv: 0, pen: 0 } };
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('timer-display');
+      if (!el) return;
+      el.textContent = formatTime(timerSeconds);
+      el.className = 'timer-display' + (timerSeconds === 0 ? ' done' : timerSeconds <= 30 ? ' ending' : '');
+      const btn = document.getElementById('timer-toggle-btn');
+      if (btn) btn.textContent = timerInterval ? '⏸ Pausar' : '▶ Iniciar';
+    }
+
+    function setTimerPreset(sec) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerPreset = sec;
+      timerSeconds = sec;
+      updateTimerUI();
+    }
+
+    function playBuzzer() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.value = 520;
+        gain.gain.value = 0.2;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 650);
+      } catch {}
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+        return;
+      }
+      if (timerSeconds === 0) timerSeconds = timerPreset;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerUI();
+          if (timerSeconds === 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            updateTimerUI();
+            playBuzzer();
+            showToast('Fim do tempo! 🔔');
+          }
+        }
+      }, 1000);
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = timerPreset;
+      updateTimerUI();
+    }
+
+    function addScore(player, field, delta) {
+      score[player][field] = Math.max(0, score[player][field] + delta);
+      document.getElementById(`p${player}-${field}`).textContent = score[player][field];
+    }
+
+    function resetScoreboard() {
+      [1, 2].forEach(p => {
+        score[p] = { pts: 0, adv: 0, pen: 0 };
+        document.getElementById(`p${p}-pts`).textContent = '0';
+        document.getElementById(`p${p}-adv`).textContent = '0';
+        document.getElementById(`p${p}-pen`).textContent = '0';
+      });
+    }
+
     function setSyncBadge(text, cls) {
       const el = document.getElementById('sync-badge');
       if (!el) return;
@@ -658,6 +869,7 @@
       const active = document.querySelector('.nav-btn.active')?.dataset.tab || 'mural';
       if (active === 'mural') renderMural();
       if (active === 'chamada') renderChamada();
+      if (active === 'timer') updateTimerUI();
       if (active === 'graduacao') renderGraduacao();
       if (active === 'eventos') renderEventos();
       if (active === 'professor') { renderProfAlunos(); renderProfEquipe(); renderProfTurmas(); renderConfig(); }
@@ -806,10 +1018,8 @@
 
     function initSelects() {
       const tOpts = appState.turmas.map(t => `<option value="${t.id}">${t.nome} (${t.horario})</option>`).join('');
-      ['att-turma', 'reg-turma', 'sm-turma'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = tOpts;
-      });
+      const attTurma = document.getElementById('att-turma');
+      if (attTurma) attTurma.innerHTML = tOpts;
       const bOpts = BELTS.map(b => `<option value="${b}">${b}</option>`).join('');
       ['sm-belt', 'stf-belt'].forEach(id => {
         const el = document.getElementById(id);
@@ -880,11 +1090,11 @@
     }
 
     function switchTab(tab) {
-      ['mural','chamada','graduacao','eventos','professor'].forEach(t => {
+      ['mural','chamada','timer','graduacao','eventos','professor'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      pullFromFirebase(false);
+      if (tab !== 'timer') pullFromFirebase(false);
       refreshActiveTab();
     }
 
@@ -902,9 +1112,10 @@
           </div>`).join('')
         : '<p class="muted small">Nenhum aniversariante este mês.</p>';
 
-      const visibleTurmas = isStaff() ? appState.turmas : appState.turmas.filter(t => t.id === currentUser.turma);
+      const myTurmas = isStaff() ? [] : getStudentTurmas(appState.students.find(a => a.id === currentUser.id) || currentUser);
+      const visibleTurmas = isStaff() ? appState.turmas : appState.turmas.filter(t => myTurmas.includes(t.id));
       document.getElementById('mural-turmas-list').innerHTML = visibleTurmas.map(t => {
-        const count = isStaff() ? appState.students.filter(a => a.turma === t.id).length : 1;
+        const count = isStaff() ? appState.students.filter(a => studentInTurma(a, t.id)).length : 1;
         return `
           <div class="card-2 clickable" onclick="openTurmaStudentsModal('${t.id}')">
             <div class="space-between">
@@ -932,7 +1143,7 @@
       if (!t) return;
       document.getElementById('tsm-title').textContent = t.nome;
       const list = isStaff()
-        ? appState.students.filter(a => a.turma === turmaId)
+        ? appState.students.filter(a => studentInTurma(a, turmaId))
         : appState.students.filter(a => a.id === currentUser.id);
       document.getElementById('tsm-list').innerHTML = list.length
         ? list.map(a => `
@@ -987,7 +1198,7 @@
 
       const turma = document.getElementById('att-turma').value;
       const q = document.getElementById('att-search').value.toLowerCase();
-      const list = appState.students.filter(a => a.turma === turma && a.name.toLowerCase().includes(q));
+      const list = appState.students.filter(a => studentInTurma(a, turma) && a.name.toLowerCase().includes(q));
       document.getElementById('chamada-list').innerHTML = list.length
         ? list.map(a => {
           const st = (a.attendance || {})[date] || '';
@@ -1062,7 +1273,7 @@
       const date = document.getElementById('att-date').value;
       const turma = document.getElementById('att-turma').value;
       const now = Date.now();
-      appState.students.filter(a => a.turma === turma).forEach(a => {
+      appState.students.filter(a => studentInTurma(a, turma)).forEach(a => {
         a.attendance = a.attendance || {};
         if (flag) a.attendance[date] = 'P'; else delete a.attendance[date];
         a.updatedAt = now;
@@ -1075,7 +1286,7 @@
       const date = document.getElementById('att-date').value;
       const turmaId = document.getElementById('att-turma').value;
       const t = appState.turmas.find(x => x.id === turmaId);
-      const list = appState.students.filter(a => a.turma === turmaId);
+      const list = appState.students.filter(a => studentInTurma(a, turmaId));
       const lines = list.map(a => `- ${a.name}: ${(a.attendance || {})[date] || '—'}`).join('\n');
       const txt = `Chamada ${t ? t.nome : ''} (${date})\n${lines}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
@@ -1213,11 +1424,13 @@
       document.getElementById('alunos-count').textContent = `${list.length} aluno(s)`;
       document.getElementById('prof-alunos-list').innerHTML = list.map(a => {
         const c = calcCategories(a.nascimento, a.sexo, a.peso);
+        const tCount = getStudentTurmas(a).length;
         return `
           <div class="card">
             <div class="space-between">
               <b>${a.name}</b>
               <div class="row">
+                <span class="badge badge-purple">${tCount} turma${tCount === 1 ? '' : 's'}</span>
                 <button class="btn btn-secondary btn-sm" onclick="openStudentModal('${a.id}')">Editar</button>
                 <button class="btn btn-red btn-sm" onclick="deleteStudent('${a.id}')">X</button>
               </div>
@@ -1246,7 +1459,7 @@
 
     function renderProfTurmas() {
       document.getElementById('prof-turmas-list').innerHTML = appState.turmas.map(t => {
-        const cnt = appState.students.filter(a => a.turma === t.id).length;
+        const cnt = appState.students.filter(a => studentInTurma(a, t.id)).length;
         return `
           <div class="card clickable" onclick="openTurmaStudentsModal('${t.id}')">
             <div class="space-between"><b>${t.nome}</b><span class="badge badge-purple">${cnt} alunos</span></div>
@@ -1342,12 +1555,19 @@
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
-    function openRegisterModal() { initSelects(); openModal('register-modal'); }
+    function openRegisterModal() {
+      initSelects();
+      renderTurmasChecklist('reg-turmas-box', []);
+      openModal('register-modal');
+    }
+
     async function submitRegister() {
       const name = document.getElementById('reg-name').value.trim();
       const user = document.getElementById('reg-user').value.trim().toLowerCase();
       const pass = document.getElementById('reg-pass').value;
+      const selectedTurmas = getCheckedTurmas('reg-turmas-box');
       if (!name || !user || !pass) return showToast('Preencha nome, usuário e senha.', true);
+      if (!selectedTurmas.length) return showToast('Escolha pelo menos 1 turma.', true);
       await pullFromFirebase(false);
       if (appState.students.some(s => String(s.user || '').toLowerCase() === user)) {
         return showToast('Esse usuário já está em uso.', true);
@@ -1358,7 +1578,8 @@
         nascimento: document.getElementById('reg-nasc').value.trim(),
         sexo: document.getElementById('reg-sexo').value,
         peso: parseFloat(document.getElementById('reg-peso').value) || 0,
-        turma: document.getElementById('reg-turma').value,
+        turma: selectedTurmas[0],
+        turmas: selectedTurmas,
         belt: 'Branca', stripes: 0,
         kimonoTamanho: document.getElementById('reg-kimono-tam').value.trim(),
         kimonoCor: document.getElementById('reg-kimono-cor').value,
@@ -1416,7 +1637,7 @@
       document.getElementById('sm-nasc').value = a ? a.nascimento : '';
       document.getElementById('sm-sexo').value = a ? a.sexo : 'M';
       document.getElementById('sm-peso').value = a ? a.peso : '';
-      document.getElementById('sm-turma').value = a ? a.turma : appState.turmas[0].id;
+      renderTurmasChecklist('sm-turmas-box', a ? getStudentTurmas(a) : [appState.turmas[0].id]);
       document.getElementById('sm-belt').value = a ? a.belt : 'Branca';
       document.getElementById('sm-stripes').value = a ? (a.stripes || 0) : 0;
       document.getElementById('sm-kimono-tam').value = a ? a.kimonoTamanho : '';
@@ -1428,6 +1649,8 @@
 
     function saveStudent() {
       const id = document.getElementById('sm-id').value;
+      const selectedTurmas = getCheckedTurmas('sm-turmas-box');
+      if (!selectedTurmas.length) return showToast('Escolha pelo menos 1 turma.', true);
       const now = Date.now();
       const obj = {
         name: document.getElementById('sm-name').value.trim(),
@@ -1436,7 +1659,8 @@
         nascimento: document.getElementById('sm-nasc').value.trim(),
         sexo: document.getElementById('sm-sexo').value,
         peso: parseFloat(document.getElementById('sm-peso').value) || 0,
-        turma: document.getElementById('sm-turma').value,
+        turma: selectedTurmas[0],
+        turmas: selectedTurmas,
         belt: document.getElementById('sm-belt').value,
         stripes: parseInt(document.getElementById('sm-stripes').value) || 0,
         kimonoTamanho: document.getElementById('sm-kimono-tam').value.trim(),
