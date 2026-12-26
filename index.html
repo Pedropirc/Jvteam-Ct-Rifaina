@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>CT Jiu-Jitsu Rifaina - JV Team</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#9333ea" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <style>
     :root {
       --bg: #0b0b0f;
@@ -1537,6 +1541,12 @@
     setInterval(() => {
       if (currentUser) pullFromFirebase(false);
     }, 8000);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
